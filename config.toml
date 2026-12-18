@@ -1,0 +1,72 @@
+[source]
+base_url = "https://raw.githubusercontent.com/zalandoresearch/fashion-mnist"
+commit = "b2617bb6d3ffa2e429640350f613e3291e10b141"
+folder = "data/fashion"
+train_images = "train-images-idx3-ubyte.gz"
+train_labels = "train-labels-idx1-ubyte.gz"
+test_images = "t10k-images-idx3-ubyte.gz"
+test_labels = "t10k-labels-idx1-ubyte.gz"
+checksums = { "train-images-idx3-ubyte.gz" = "3aede38d61863908ad78613f6a32ed271626dd12800ba2636569512369268a84", "train-labels-idx1-ubyte.gz" = "a04f17134ac03560a47e3764e11b92fc97de4d1bfaf8ba1a3aa29af54cc90845", "t10k-images-idx3-ubyte.gz" = "346e55b948d973a97e58d2351dde16a484bd415d4595297633bb08f03db6a073", "t10k-labels-idx1-ubyte.gz" = "67da17c76eaffca5446c3361aaab5c3cd6d1c2608764d35dfb1850b086bf8dd5" }
+timeout_seconds = 60.0
+
+[dataset]
+training_size = 20000
+image_side = 28
+classes = 10
+pixel_scale = 255.0
+
+[network]
+hidden_features = [256, 128]
+
+[training]
+epochs = 40
+batch_size = 128
+learning_rate = 0.001
+inference_chunk = 8192
+threads = 2
+reuse_checkpoints = true
+checkpoint_suffix = ".pt"
+
+[unlearning]
+forget_fraction = 0.10
+stop_check_steps = 5
+fine_tune_learning_rate = 0.001
+fine_tune_max_epochs = 30
+gradient_ascent_learning_rate = 0.0001
+gradient_ascent_max_epochs = 100
+random_label_learning_rate = 0.001
+random_label_max_epochs = 30
+compared_methods = ["RETRAIN_REPLICA", "FINE_TUNE", "GRADIENT_ASCENT", "RANDOM_LABEL"]
+
+[evaluation]
+membership_reference_size = 10000
+tested_metrics = ["forget_accuracy", "test_accuracy", "mia_efficacy"]
+significance_level = 0.05
+
+[report]
+quality_name = "approximate_unlearning_deviation.png"
+quality_title = "Deviation of Approximate Unlearning from Exact Retraining"
+quality_axis_label = "Difference from Retraining (%)"
+figure_dpi = 500
+
+[fonts]
+base_url = "https://raw.githubusercontent.com/IBM/plex"
+commit = "bc6a7e4b37634eb79785d59781893db63ee3edcb"
+family = "IBM Plex Sans"
+files = ["packages/plex-sans/fonts/complete/ttf/IBMPlexSans-Regular.ttf", "packages/plex-sans/fonts/complete/ttf/IBMPlexSans-SemiBold.ttf"]
+
+[style]
+surface = "#ffffff"
+text_primary = "#1a1a1a"
+text_secondary = "#5a5a5a"
+frame = "#9a9a9a"
+grid = "#e6e6e6"
+plotted_methods = ["FINE_TUNE", "GRADIENT_ASCENT", "RANDOM_LABEL"]
+method_labels = ["Fine-Tuning", "Gradient Ascent", "Random Labels"]
+method_colors = ["#3A86FF", "#FF006E", "#F5A300"]
+metric_labels = ["Forget-Set Accuracy", "Test-Set Accuracy", "MIA-Efficacy"]
+
+[study]
+seed = 0
+runs = 20
+replica_seed_offset = 1000
